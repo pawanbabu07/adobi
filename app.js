@@ -30,7 +30,7 @@ app.engine('ejs', ejsMate);
 const store=MongoStore.create({
     mongoUrl:dbUrl,
     crypto:{
-        secret:session.env.SECRET,
+        secret: process.env.SECRETCORD,
     },
     touchAfter: 24*60*60,
 })
@@ -39,7 +39,7 @@ store.on("error",()=>{
 })
 const sessionOptions = {
     store,
-    secret: session.env.SECRET,
+    secret: process.env.SECRETCORD,
     resave: false,
     saveUninitialized: true,
     cookie: {
